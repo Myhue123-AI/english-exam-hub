@@ -1,0 +1,71 @@
+{
+  "exams": [
+    {
+      "id": "toeic-2026-01",
+      "type": "TOEIC",
+      "title": "Đề luyện TOEIC thực chiến #01 (2026)",
+      "year": "2026",
+      "isNew": true,
+      "version": 1,
+      "durationSec": 300,
+      "listeningScript": "Attention all staff: The warehouse inspection scheduled for Tuesday morning has been moved to Thursday at 9 AM.",
+      "passage": "Memo: Starting next month, supplier packing lists must include item codes, net weight, and batch numbers before customs clearance.",
+      "questions": [
+        {
+          "id": "t1-1",
+          "tags": ["toeic_listening", "detail"],
+          "q": "[Nghe] When is the warehouse inspection now scheduled?",
+          "options": ["Thursday at 9 AM", "Tuesday morning", "Friday afternoon"],
+          "answer": 0,
+          "explain": "Bản tin nghe thông báo lịch kiểm tra kho đổi sang 9 giờ sáng thứ Năm."
+        },
+        {
+          "id": "t1-2",
+          "tags": ["toeic_reading", "detail"],
+          "q": "[Đọc hiểu] What must be included on supplier packing lists starting next month?",
+          "options": [
+            "Item codes, net weight, and batch numbers",
+            "Driver phone numbers only",
+            "Annual tax reports"
+          ],
+          "answer": 0,
+          "explain": "Thông báo nêu rõ phiếu đóng gói cần có mã hàng, trọng lượng tịnh và số lô trước thông quan."
+        }
+      ]
+    },
+    {
+      "id": "ielts-2026-01",
+      "type": "IELTS",
+      "title": "Đề luyện IELTS Reading & Listening #01 (2026)",
+      "year": "2026",
+      "isNew": true,
+      "version": 1,
+      "durationSec": 360,
+      "listeningScript": "Many companies adopt hybrid work to cut commute fatigue, yet spontaneous collaboration still benefits from regular in-person team days.",
+      "passage": "While digital tools allow distributed teams to track tasks efficiently, complex problem-solving and onboarding often proceed faster when members share context early.",
+      "questions": [
+        {
+          "id": "i1-1",
+          "tags": ["ielts_reading", "tfng"],
+          "q": "TRUE / FALSE / NOT GIVEN: Digital tools completely replace the value of shared context in complex tasks.",
+          "options": ["TRUE", "FALSE", "NOT GIVEN"],
+          "answer": 1,
+          "explain": "Bài đọc chỉ ra việc giải quyết vấn đề phức tạp và hội nhập thường nhanh hơn khi các thành viên sớm chia sẻ ngữ cảnh chung."
+        },
+        {
+          "id": "i1-2",
+          "tags": ["ielts_vocab", "reading"],
+          "q": "In the passage, 'distributed teams' refers to teams whose members:",
+          "options": [
+            "Work from different locations rather than one single desk",
+            "Only handle accounting invoices",
+            "Never use online tools"
+          ],
+          "answer": 0,
+          "explain": "'Distributed teams' chỉ các nhóm làm việc phân tán ở nhiều địa điểm."
+        }
+      ]
+    }
+  ],
+  "attempts": []
+}
