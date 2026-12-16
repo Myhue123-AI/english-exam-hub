@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>English & Exam Hub — Học & Luyện Đề Toàn Diện</title>
+  <title>English & Exam Hub — Đào Tạo, Khóa Lộ Trình & Kho Đề Cơ Bản</title>
   <style>
     :root {
       --bg: #f4f7fb;
@@ -40,7 +40,7 @@
       z-index: 20;
     }
     .brand { font-size: 1.08rem; font-weight: 700; color: var(--primary-dark); }
-    .badges { display: flex; flex-wrap: wrap; gap: 8px; font-size: 0.86rem; }
+    .badges { display: flex; flex-wrap: wrap; gap: 8px; font-size: 0.85rem; align-items: center; }
     .badge-item {
       background: var(--surface-soft);
       border: 1px solid var(--border);
@@ -50,7 +50,7 @@
     }
     .shell {
       display: grid;
-      grid-template-columns: 245px 1fr;
+      grid-template-columns: 255px 1fr;
       min-height: calc(100vh - 58px);
     }
     @media (max-width: 860px) {
@@ -79,7 +79,7 @@
       border-radius: 8px;
       text-align: left;
       cursor: pointer;
-      font-size: 0.94rem;
+      font-size: 0.92rem;
       white-space: nowrap;
     }
     .nav-btn:hover { background: var(--surface-soft); color: var(--text); }
@@ -89,45 +89,34 @@
       border-color: #7dd3fc;
       font-weight: 700;
     }
-    .content {
-      padding: 20px;
-      max-width: 1100px;
-      width: 100%;
-      margin: 0 auto;
-    }
+    .content { padding: 20px; max-width: 1160px; width: 100%; margin: 0 auto; }
+    .auth-wrap { max-width: 480px; margin: 34px auto; padding: 0 16px; }
     .card {
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 12px;
-      padding: 18px;
+      padding: 20px;
       margin-bottom: 16px;
       box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
     }
     h1, h2, h3 { margin-top: 0; }
-    .muted { color: var(--muted); font-size: 0.92rem; }
-    .grid-2 {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-      gap: 14px;
-    }
+    .muted { color: var(--muted); font-size: 0.9rem; }
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 14px; }
     .btn {
       background: var(--primary);
       color: #fff;
       border: none;
-      padding: 9px 14px;
+      padding: 8px 13px;
       border-radius: 8px;
       font-weight: 600;
       cursor: pointer;
-      font-size: 0.9rem;
+      font-size: 0.88rem;
     }
     .btn:hover { background: var(--primary-dark); }
-    .btn-ghost {
-      background: var(--surface-soft);
-      color: var(--text);
-      border: 1px solid var(--border);
-    }
+    .btn-ghost { background: var(--surface-soft); color: var(--text); border: 1px solid var(--border); }
     .btn-green { background: var(--accent); color: #fff; }
-    .row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+    .btn-warn { background: var(--warn); color: #fff; }
+    .row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
     .chip {
       display: inline-block;
       padding: 2px 8px;
@@ -138,7 +127,9 @@
       color: var(--primary-dark);
       margin-left: 6px;
     }
-    .chip.new { background: #dcfce7; color: #166534; }
+    .chip.ok { background: #dcfce7; color: #166534; }
+    .chip.warn { background: #fef3c7; color: #92400e; }
+    .chip.lock { background: #fee2e2; color: #991b1b; }
     .opt-btn {
       display: block;
       width: 100%;
@@ -151,7 +142,6 @@
       margin: 6px 0;
       cursor: pointer;
     }
-    .opt-btn:hover { border-color: var(--primary); }
     .feedback {
       margin-top: 10px;
       padding: 10px 12px;
@@ -160,22 +150,18 @@
       border-left: 3px solid var(--primary);
       font-size: 0.92rem;
     }
-    textarea, input {
+    textarea, input, select {
       width: 100%;
       border: 1px solid var(--border);
       border-radius: 8px;
-      padding: 9px 11px;
+      padding: 8px 10px;
       font-family: inherit;
       background: #fff;
       color: var(--text);
-      margin-top: 6px;
+      margin-top: 4px;
+      margin-bottom: 11px;
     }
-    textarea {
-      min-height: 180px;
-      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-      font-size: 0.84rem;
-    }
-    .timer { font-weight: 700; color: var(--warn); }
+    textarea { min-height: 160px; font-family: ui-monospace, monospace; font-size: 0.84rem; }
     .box {
       background: var(--surface-soft);
       border: 1px solid var(--border);
@@ -183,609 +169,591 @@
       padding: 12px;
       margin-bottom: 12px;
     }
-    .word-chip {
-      display: inline-block;
-      background: #fff;
-      border: 1px solid var(--border);
-      padding: 5px 10px;
-      border-radius: 8px;
-      margin: 4px;
-      cursor: pointer;
-      font-size: 0.9rem;
+    table { width: 100%; border-collapse: collapse; font-size: 0.86rem; }
+    th, td { border-bottom: 1px solid var(--border); padding: 8px 6px; text-align: left; vertical-align: top; }
+    th { background: var(--surface-soft); }
+    .auth-hero {
+      display: flex;
+      gap: 12px;
+      align-items: center;
+      background: linear-gradient(135deg, #e0f2fe 0%, #f0fdf4 100%);
+      border: 1px solid #bae6fd;
+      border-radius: 10px;
+      padding: 12px;
+      margin-bottom: 14px;
     }
+    .auth-hero svg { width: 68px; height: 68px; flex-shrink: 0; }
+    .loading-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.52);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 99;
+      padding: 16px;
+    }
+    .loading-overlay.show { display: flex; }
+    .loading-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 22px 24px;
+      max-width: 340px;
+      width: 100%;
+      text-align: center;
+    }
+    .loading-box svg { width: 92px; height: 92px; margin: 0 auto 10px; display: block; }
   </style>
 </head>
 <body>
-  <header class="topbar">
-    <div class="brand">English & Exam Hub</div>
-    <div class="badges">
-      <span class="badge-item" id="b-xp">XP: 0</span>
-      <span class="badge-item" id="b-streak">Streak: 1 ngày</span>
-      <span class="badge-item" id="b-track">Lộ trình: Nhập môn</span>
-      <span class="badge-item" id="b-sync">Đang đồng bộ...</span>
+  <div id="auth-loading" class="loading-overlay">
+    <div class="loading-box">
+      <svg viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="60" cy="60" r="54" fill="#e0f2fe" stroke="#0284c7" stroke-width="2.5"/>
+        <rect x="26" y="34" width="68" height="48" rx="6" fill="#ffffff" stroke="#0369a1" stroke-width="2.5"/>
+        <line x1="60" y1="34" x2="60" y2="82" stroke="#0369a1" stroke-width="2"/>
+        <text x="35" y="56" fill="#0284c7" font-family="Arial, sans-serif" font-size="14" font-weight="700">ABC</text>
+        <text x="67" y="55" fill="#16a34a" font-family="Arial, sans-serif" font-size="10" font-weight="700">IELTS</text>
+        <text x="67" y="71" fill="#d97706" font-family="Arial, sans-serif" font-size="10" font-weight="700">TOEIC</text>
+      </svg>
+      <div id="loading-text" style="font-weight:700;color:var(--primary-dark)">Đang xử lý...</div>
+      <div class="muted">Vui lòng đợi trong giây lát</div>
     </div>
-  </header>
-
-  <div class="shell">
-    <aside class="sidebar" id="sidebar">
-      <button class="nav-btn active" data-view="tracks">1. Lộ trình & Đọc hiểu</button>
-      <button class="nav-btn" data-view="speaking">2. Luyện nghe, nói & phát âm</button>
-      <button class="nav-btn" data-view="game">3. Trò chơi vận dụng</button>
-      <button class="nav-btn" data-view="exams">4. Kho đề TOEIC / IELTS</button>
-      <button class="nav-btn" data-view="updates">5. Cập nhật đề mới</button>
-      <button class="nav-btn" data-view="progress">6. Tiến độ & Điểm yếu</button>
-    </aside>
-
-    <main class="content" id="view-root"></main>
   </div>
+
+  <div id="app-root"></div>
 
   <script>
     const TRACKS = [
-      { id: "starter", name: "Nhập môn", desc: "Từ vựng nền tảng, đại từ, câu đơn giản và ngữ pháp cốt lõi." },
-      { id: "basic_comm", name: "Giao tiếp cơ bản", desc: "Hội thoại đời sống, hỏi thông tin, đặt lịch và diễn đạt rõ ràng." },
-      { id: "work_comm", name: "Giao tiếp người đi làm", desc: "Trao đổi tiến độ, báo cáo trễ hạn, phối hợp phòng ban và đàm phán." },
-      { id: "toeic", name: "TOEIC", desc: "Ngữ pháp chuẩn bài thi, đọc hiểu thương mại, từ vựng văn phòng và giải đề." },
-      { id: "ielts", name: "IELTS", desc: "Đọc hiểu học thuật, paraphrase, từ vựng band cao, luyện nói phản xạ và giải đề." }
+      { id: "starter", name: "1. Nhập môn", desc: "Từ vựng nền tảng, phát âm cơ bản và cấu trúc câu đơn." },
+      { id: "basic_comm", name: "2. Giao tiếp cơ bản", desc: "Hội thoại hằng ngày, hỏi đường, đặt lịch hẹn." },
+      { id: "work_comm", name: "3. Giao tiếp công sở", desc: "Báo cáo tiến độ, lịch giao hàng, trao đổi công việc." },
+      { id: "toeic", name: "4. TOEIC cơ bản", desc: "Ngữ pháp chuẩn bài thi, đọc hiểu thương mại, luyện đề." },
+      { id: "ielts", name: "5. IELTS cơ bản", desc: "Đọc hiểu học thuật, paraphrase, từ vựng & luyện đề." }
     ];
 
     const LESSONS = [
-      {
-        track: "starter",
-        title: "Bài đọc hiểu & Ngữ pháp: Giới thiệu & Làm quen",
-        grammar: "Dùng am / is / are đúng theo chủ ngữ: I am..., He/She/It is..., We/You/They are...",
-        reading: "Hi, I am Lan. I work in a logistics office. My team is friendly and helpful.",
-        q: "Where does Lan work?",
-        options: ["In a logistics office", "In a hospital", "At a bookstore"],
-        answer: 0,
-        explain: "Câu thứ hai ghi rõ: 'I work in a logistics office'."
-      },
-      {
-        track: "basic_comm",
-        title: "Bài đọc hiểu & Giao tiếp: Đặt lịch & Xác nhận giờ",
-        grammar: "Dùng 'Could we meet at...?' hoặc 'Let's confirm...' để chốt thời gian rõ ràng.",
-        reading: "Tom sends a message: 'Hi Mai, our meeting is at 10:30 AM today. Please bring the updated list.'",
-        q: "What should Mai bring to the meeting?",
-        options: ["The updated list", "A camera", "Lunch boxes"],
-        answer: 0,
-        explain: "Tom dặn mang theo 'the updated list'."
-      },
-      {
-        track: "work_comm",
-        title: "Bài đọc hiểu Công sở: Tiến độ giao hàng & Thông quan",
-        grammar: "Phân biệt 'on schedule' (đúng tiến độ) và 'delayed' (bị trì hoãn).",
-        reading: "The shipment departed on schedule, but customs inspection may add one day before final delivery.",
-        q: "What may affect the final delivery time?",
-        options: ["Customs inspection", "Office renovation", "Holiday closure"],
-        answer: 0,
-        explain: "Kiểm tra hải quan (customs inspection) có thể thêm 1 ngày trước khi giao hàng."
-      },
-      {
-        track: "toeic",
-        title: "TOEIC Đọc hiểu & Ngữ pháp: Giới từ & Quy định nội bộ",
-        grammar: "'By + deadline' dùng cho mốc hạn chót phải hoàn thành trước hoặc đúng lúc đó.",
-        reading: "All travel expense claims must be submitted by Friday at 4 PM for processing next week.",
-        q: "When is the deadline for travel expense claims?",
-        options: ["Friday at 4 PM", "Monday at 8 AM", "Next month"],
-        answer: 0,
-        explain: "Hạn nộp là 'by Friday at 4 PM'."
-      },
-      {
-        track: "ielts",
-        title: "IELTS Đọc hiểu: Paraphrase & Suy luận ý chính",
-        grammar: "Đáp án IELTS thường diễn đạt lại ý bằng từ/cụm đồng nghĩa thay vì lặp nguyên văn.",
-        reading: "Urban green spaces lower local summer temperatures while offering residents places for daily exercise.",
-        q: "Which benefit of urban green spaces is mentioned?",
-        options: ["Cooling local temperatures and supporting exercise", "Eliminating all city noise", "Replacing public transport"],
-        answer: 0,
-        explain: "'Lower local summer temperatures' và 'places for daily exercise' tương ứng với đáp án đầu."
-      }
+      { track: "starter", title: "Nhập môn: Đại từ & To-be", grammar: "I am / He-She-It is / We-You-They are.", reading: "Hi, I am Lan. My team is friendly and helpful.", q: "Who is friendly?", options: ["Lan's team", "The driver", "The manager"], answer: 0, explain: "Câu thứ hai ghi: 'My team is friendly'." },
+      { track: "basic_comm", title: "Giao tiếp cơ bản: Hẹn giờ & Địa điểm", grammar: "Dùng 'at + giờ' và 'Let's meet at...'.", reading: "Let's meet at the coffee shop near the station at 5:30 PM.", q: "Where is the coffee shop?", options: ["Near the station", "In the park", "At the airport"], answer: 0, explain: "Bài đọc ghi 'near the station'." },
+      { track: "work_comm", title: "Công sở: Cập nhật tiến độ", grammar: "Phân biệt 'on schedule' và 'delayed'.", reading: "Please update the weekly status sheet before 4 PM today.", q: "What is the deadline?", options: ["Before 4 PM today", "Next Monday", "Tomorrow noon"], answer: 0, explain: "Hạn cập nhật là 'before 4 PM today'." },
+      { track: "toeic", title: "TOEIC cơ bản: Giới từ chỉ hạn chót", grammar: "'By + deadline' dùng cho mốc hoàn thành.", reading: "All travel claims must be submitted by Friday at 4 PM.", q: "When must claims be submitted?", options: ["By Friday at 4 PM", "By Tuesday morning", "Next month"], answer: 0, explain: "Mốc hạn chót là 'by Friday at 4 PM'." },
+      { track: "ielts", title: "IELTS cơ bản: Paraphrase ý chính", grammar: "Tìm cụm từ đồng nghĩa thay vì khớp từng từ.", reading: "Green spaces lower local summer temperatures and support exercise.", q: "What do green spaces help with?", options: ["Cooling and daily exercise", "Only traffic lights", "Airport security"], answer: 0, explain: "Ý chính là làm mát và hỗ trợ tập thể dục." }
     ];
 
-    const SPEAKING_ITEMS = [
-      { level: "Nhập môn", sample: "Hello, my name is Lan and I am ready to learn English." },
-      { level: "Giao tiếp cơ bản", sample: "Could we move our meeting to three o'clock this afternoon?" },
-      { level: "Người đi làm", sample: "The shipment is on schedule, and I will update you once customs clears." },
-      { level: "IELTS", sample: "Public transit reduces traffic congestion when cities invest in reliable schedules." }
-    ];
-
-    const VOCAB_GAME_ITEMS = [
-      { q: "'Deadline' có nghĩa là gì?", choices: ["Hạn chót hoàn thành", "Báo cáo tuần", "Cuộc họp khách hàng"], ans: 0 },
-      { q: "Chọn từ đúng: 'Please ____ the invoice before payment.'", choices: ["verify", "sleep", "climb"], ans: 0 },
-      { q: "'Significant' đồng nghĩa gần nhất với:", choices: ["considerable / important", "tiny / weak", "accidental"], ans: 0 }
-    ];
-
-    const ORDER_GAME_ITEMS = [
-      {
-        hint: "Sắp xếp thành câu giao tiếp công sở hoàn chỉnh:",
-        words: ["the", "Please", "report.", "send", "updated"],
-        answer: "Please send the updated report."
-      },
-      {
-        hint: "Sắp xếp thành câu hỏi lịch sự:",
-        words: ["you", "Could", "me", "help", "today?"],
-        answer: "Could you help me today?"
-      }
-    ];
-
-    let state = {
-      xp: 0,
-      streak: 1,
-      selectedTrack: "starter",
-      skillStats: {},
-      examHistory: [],
-      exams: []
-    };
-
+    let authToken = localStorage.getItem("ehub_token") || "";
+    let currentUser = null;
+    let authMode = "login";
     let currentView = "tracks";
-    let timerId = null;
-    let vocabIdx = 0;
-    let gameScore = 0;
-    let orderIdx = 0;
-    let pickedWords = [];
+    let selectedTrack = "starter";
+    let state = { xp: 0, exams: [] };
 
-    function loadLocal() {
+    function setLoading(show, text = "Đang xử lý...") {
+      const el = document.getElementById("auth-loading");
+      const txt = document.getElementById("loading-text");
+      if (txt) txt.textContent = text;
+      if (el) el.classList.toggle("show", Boolean(show));
+    }
+
+    function authHeaders() {
+      return { "Content-Type": "application/json", "Authorization": `Bearer ${authToken}` };
+    }
+
+    function isTrackUnlocked(trackId) {
+      if (!currentUser) return false;
+      if (currentUser.role === "admin" || currentUser.role === "teacher") return true;
+      return Array.isArray(currentUser.unlockedTracks) && currentUser.unlockedTracks.includes(trackId);
+    }
+
+    async function checkSession() {
+      if (!authToken) { renderApp(); return; }
+      setLoading(true, "Đang đồng bộ hồ sơ & lộ trình...");
       try {
-        const raw = localStorage.getItem("english_hub_fullstack_v1");
-        if (raw) {
-          const parsed = JSON.parse(raw);
-          state = { ...state, ...parsed };
-        }
+        const res = await fetch("/api/auth/me", { headers: authHeaders() });
+        if (!res.ok) throw new Error();
+        const data = await res.json();
+        currentUser = data.user;
+        const unlocked = currentUser.unlockedTracks || [];
+        selectedTrack = unlocked.includes(currentUser.assignedTrack)
+          ? currentUser.assignedTrack
+          : (unlocked[0] || "starter");
+        await fetchExams();
+      } catch {
+        authToken = "";
+        currentUser = null;
+        localStorage.removeItem("ehub_token");
+      } finally {
+        setLoading(false);
+      }
+      renderApp();
+    }
+
+    async function fetchExams() {
+      try {
+        const res = await fetch("/api/exams");
+        const data = await res.json();
+        state.exams = data.exams || [];
       } catch {}
     }
 
-    function saveLocal() {
-      localStorage.setItem("english_hub_fullstack_v1", JSON.stringify({
-        xp: state.xp,
-        streak: state.streak,
-        selectedTrack: state.selectedTrack,
-        skillStats: state.skillStats,
-        examHistory: state.examHistory
-      }));
-      renderBadges();
+    function renderApp() {
+      const root = document.getElementById("app-root");
+      if (!currentUser) return renderAuthScreen(root);
+      if (currentUser.status !== "approved") return renderPendingScreen(root);
+      renderMainShell(root);
     }
 
-    async function fetchExamsFromServer() {
-      const badge = document.getElementById("b-sync");
-      try {
-        const res = await fetch("/api/exams");
-        if (!res.ok) throw new Error("Server response not OK");
-        const data = await res.json();
-        state.exams = data.exams || [];
-        badge.textContent = "Đã đồng bộ đề thi";
-      } catch {
-        badge.textContent = "Chế độ offline";
+    function renderAuthScreen(root) {
+      root.innerHTML = `
+        <div class="auth-wrap">
+          <div class="card">
+            <div class="auth-hero">
+              <svg viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <circle cx="60" cy="60" r="54" fill="#ffffff" stroke="#7dd3fc" stroke-width="2"/>
+                <path d="M28 42C28 38.6863 30.6863 36 34 36H60V84H34C30.6863 84 28 81.3137 28 78V42Z" fill="#0284c7"/>
+                <path d="M60 36H86C89.3137 36 92 38.6863 92 42V78C92 81.3137 89.3137 84 86 84H60V36Z" fill="#16a34a"/>
+                <text x="34" y="64" fill="#ffffff" font-family="Arial, sans-serif" font-size="14" font-weight="700">A-Z</text>
+                <text x="67" y="63" fill="#ffffff" font-family="Arial, sans-serif" font-size="12" font-weight="700">EN</text>
+              </svg>
+              <div>
+                <div style="font-weight:700;color:var(--primary-dark)">English & Exam Hub</div>
+                <div class="muted">Xếp lớp & mở khóa lộ trình theo phê duyệt • Kho đề cơ bản TOEIC / IELTS</div>
+              </div>
+            </div>
+
+            <div class="row" style="margin-bottom:14px">
+              <button class="btn ${authMode === "login" ? "" : "btn-ghost"}" onclick="authMode='login';renderApp()">Đăng nhập</button>
+              <button class="btn ${authMode === "register" ? "" : "btn-ghost"}" onclick="authMode='register';renderApp()">Đăng ký học viên / GV</button>
+            </div>
+
+            ${authMode === "login" ? `
+              <form id="login-form">
+                <label>Tên đăng nhập</label>
+                <input id="l-user" required placeholder="Tên đăng nhập" />
+                <label>Mật khẩu</label>
+                <input id="l-pass" type="password" required placeholder="Mật khẩu" />
+                <button type="submit" class="btn" style="width:100%">Đăng nhập</button>
+              </form>
+              <p class="muted" style="margin-top:10px">Quản trị mặc định: <code>admin</code> / <code>Admin@2026</code></p>
+            ` : `
+              <form id="reg-form">
+                <label>Họ và tên học viên / giáo viên</label>
+                <input id="r-name" required placeholder="Ví dụ: Trần Thị B" />
+                <label>Tên đăng nhập</label>
+                <input id="r-user" required placeholder="Ví dụ: tranthib" />
+                <label>Email hoặc Số điện thoại</label>
+                <input id="r-contact" required placeholder="Ví dụ: 0901234567 hoặc email" />
+                <label>Mật khẩu (tối thiểu 6 ký tự)</label>
+                <input id="r-pass" type="password" minlength="6" required />
+                <label>Vai trò</label>
+                <select id="r-role">
+                  <option value="student">Học viên</option>
+                  <option value="teacher">Giáo viên</option>
+                </select>
+                <label>Lộ trình / Mục tiêu mong muốn</label>
+                <select id="r-track">
+                  ${TRACKS.map(t => `<option value="${t.id}">${t.name}</option>`).join("")}
+                </select>
+                <label>Ghi chú trình độ hiện tại (để giáo viên xếp lớp phù hợp)</label>
+                <input id="r-note" placeholder="Ví dụ: Mất gốc từ vựng, cần luyện TOEIC 500+" />
+                <button type="submit" class="btn btn-green" style="width:100%">Gửi hồ sơ & Chờ xếp lớp</button>
+              </form>
+            `}
+            <div id="auth-msg"></div>
+          </div>
+        </div>
+      `;
+
+      if (authMode === "login") {
+        document.getElementById("login-form").onsubmit = async (e) => {
+          e.preventDefault();
+          setLoading(true, "Đang đăng nhập...");
+          try {
+            const res = await fetch("/api/auth/login", {
+              method: "POST",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify({
+                username: document.getElementById("l-user").value,
+                password: document.getElementById("l-pass").value
+              })
+            });
+            const data = await res.json();
+            if (!res.ok) throw new Error(data.error || "Đăng nhập thất bại");
+            authToken = data.token;
+            localStorage.setItem("ehub_token", authToken);
+            currentUser = data.user;
+            const unlocked = currentUser.unlockedTracks || [];
+            selectedTrack = unlocked.includes(currentUser.assignedTrack)
+              ? currentUser.assignedTrack
+              : (unlocked[0] || "starter");
+            await fetchExams();
+            renderApp();
+          } catch (err) {
+            renderApp();
+            document.getElementById("auth-msg").innerHTML = `<div class="feedback" style="border-color:var(--danger)">❌ ${err.message}</div>`;
+          } finally {
+            setLoading(false);
+          }
+        };
+      } else {
+        document.getElementById("reg-form").onsubmit = async (e) => {
+          e.preventDefault();
+          setLoading(true, "Đang gửi hồ sơ đăng ký...");
+          try {
+            const res = await fetch("/api/auth/register", {
+              method: "POST",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify({
+                fullName: document.getElementById("r-name").value,
+                username: document.getElementById("r-user").value,
+                emailOrPhone: document.getElementById("r-contact").value,
+                password: document.getElementById("r-pass").value,
+                role: document.getElementById("r-role").value,
+                desiredTrack: document.getElementById("r-track").value,
+                levelNote: document.getElementById("r-note").value
+              })
+            });
+            const data = await res.json();
+            if (!res.ok) throw new Error(data.error || "Đăng ký thất bại");
+            document.getElementById("auth-msg").innerHTML = `<div class="feedback">✅ ${data.message}</div>`;
+          } catch (err) {
+            document.getElementById("auth-msg").innerHTML = `<div class="feedback" style="border-color:var(--danger)">❌ ${err.message}</div>`;
+          } finally {
+            setLoading(false);
+          }
+        };
       }
-      if (currentView === "exams" || currentView === "updates") {
-        renderView();
-      }
     }
 
-    function addXP(n) {
-      state.xp += n;
-      saveLocal();
+    function renderPendingScreen(root) {
+      root.innerHTML = `
+        <div class="auth-wrap">
+          <div class="card">
+            <h2>Hồ sơ đang chờ xếp lớp & mở khóa lộ trình</h2>
+            <p>Học viên/Giáo viên: <strong>${currentUser.fullName}</strong> (<code>${currentUser.username}</code>)</p>
+            <div class="box">
+              <div><strong>Liên hệ:</strong> ${currentUser.emailOrPhone || "—"}</div>
+              <div><strong>Ghi chú trình độ:</strong> ${currentUser.levelNote || "—"}</div>
+              <div><strong>Trạng thái:</strong> <span class="chip warn">Chờ phê duyệt xếp lớp</span></div>
+            </div>
+            <div class="row">
+              <button class="btn" onclick="checkSession()">Kiểm tra đã được xếp lớp chưa</button>
+              <button class="btn btn-ghost" onclick="logout()">Đăng xuất</button>
+            </div>
+          </div>
+        </div>
+      `;
     }
 
-    function recordSkill(tags, ok) {
-      for (const t of tags || ["general"]) {
-        if (!state.skillStats[t]) state.skillStats[t] = { wrong: 0, total: 0 };
-        state.skillStats[t].total += 1;
-        if (!ok) state.skillStats[t].wrong += 1;
-      }
-      saveLocal();
-    }
+    window.logout = async function() {
+      try { await fetch("/api/auth/logout", { method: "POST", headers: authHeaders() }); } catch {}
+      authToken = "";
+      currentUser = null;
+      localStorage.removeItem("ehub_token");
+      renderApp();
+    };
 
-    function renderBadges() {
-      const tr = TRACKS.find(x => x.id === state.selectedTrack);
-      document.getElementById("b-xp").textContent = `XP: ${state.xp}`;
-      document.getElementById("b-streak").textContent = `Streak: ${state.streak} ngày`;
-      document.getElementById("b-track").textContent = `Lộ trình: ${tr ? tr.name : "Nhập môn"}`;
-    }
+    function renderMainShell(root) {
+      const roleLabel = currentUser.role === "admin" ? "Quản trị viên" : currentUser.role === "teacher" ? "Giáo viên" : "Học viên";
+      const isStaff = currentUser.role === "admin" || currentUser.role === "teacher";
 
-    function renderView() {
-      if (timerId) { clearInterval(timerId); timerId = null; }
-      renderBadges();
-      const root = document.getElementById("view-root");
-      if (currentView === "tracks") drawTracks(root);
-      else if (currentView === "speaking") drawSpeaking(root);
-      else if (currentView === "game") drawGame(root);
-      else if (currentView === "exams") drawExams(root);
-      else if (currentView === "updates") drawUpdates(root);
-      else if (currentView === "progress") drawProgress(root);
+      root.innerHTML = `
+        <header class="topbar">
+          <div class="brand">English & Exam Hub</div>
+          <div class="badges">
+            <span class="badge-item">${currentUser.fullName} (${roleLabel})</span>
+            <span class="badge-item">Lớp: ${currentUser.assignedClass || "Chưa gán tên lớp"}</span>
+            <span class="badge-item">XP: ${state.xp}</span>
+            <button class="btn btn-ghost" style="padding:5px 10px" onclick="logout()">Đăng xuất</button>
+          </div>
+        </header>
+        <div class="shell">
+          <aside class="sidebar">
+            <button class="nav-btn ${currentView === "tracks" ? "active" : ""}" onclick="currentView='tracks';renderApp()">1. Lộ trình & Bài học</button>
+            <button class="nav-btn ${currentView === "exams" ? "active" : ""}" onclick="currentView='exams';renderApp()">2. Bộ đề cơ bản (${state.exams.length})</button>
+            ${isStaff ? `<button class="nav-btn ${currentView === "updates" ? "active" : ""}" onclick="currentView='updates';renderApp()">3. Thêm bộ đề mới</button>` : ""}
+            ${isStaff ? `<button class="nav-btn ${currentView === "admin" ? "active" : ""}" onclick="currentView='admin';renderApp()">4. Học viên, Xếp lớp & Duyệt cấp</button>` : ""}
+          </aside>
+          <main class="content" id="view-body"></main>
+        </div>
+      `;
+
+      const body = document.getElementById("view-body");
+      if (currentView === "tracks") drawTracks(body);
+      else if (currentView === "exams") drawExams(body);
+      else if (currentView === "updates") drawUpdates(body);
+      else if (currentView === "admin") drawAdmin(body);
     }
 
     function drawTracks(root) {
-      const filtered = LESSONS.filter(l => l.track === state.selectedTrack);
-      const list = filtered.length ? filtered : LESSONS;
-      window._activeLessons = list;
+      const unlocked = isTrackUnlocked(selectedTrack);
+      const lessons = LESSONS.filter(l => l.track === selectedTrack);
+      window._lessons = lessons;
 
       root.innerHTML = `
         <div class="card">
-          <h2>Lộ trình đào tạo từng cấp độ & Đọc hiểu</h2>
-          <p class="muted">Chọn cấp độ phù hợp để học trọng tâm ngữ pháp, đọc đoạn văn và làm bài tập kiểm tra.</p>
-          <div class="row">
-            ${TRACKS.map(t => `
-              <button class="btn ${state.selectedTrack === t.id ? "" : "btn-ghost"}" onclick="selectTrack('${t.id}')">${t.name}</button>
+          <h2>Lộ trình học tập (Chỉ mở cấp độ đã được phê duyệt)</h2>
+          <div class="row" style="margin-bottom:10px">
+            ${TRACKS.map(t => {
+              const ok = isTrackUnlocked(t.id);
+              return `<button class="btn ${selectedTrack === t.id ? "" : "btn-ghost"}" onclick="selectedTrack='${t.id}';renderApp()">
+                ${t.name} ${ok ? '<span class="chip ok">Đã mở</span>' : '<span class="chip lock">🔒 Khóa</span>'}
+              </button>`;
+            }).join("")}
+          </div>
+          ${currentUser.role === "student" ? `
+            <div class="box">
+              <strong>Trạng thái lộ trình của bạn:</strong>
+              ${currentUser.requestedTrack
+                ? `<span class="chip warn">Đang chờ duyệt mở cấp: ${currentUser.requestedTrack}</span>`
+                : `<button class="btn btn-warn" style="margin-left:8px" onclick="requestNextTrack()">Xin phê duyệt mở cấp độ tiếp theo</button>`}
+            </div>
+          ` : ""}
+        </div>
+
+        ${!unlocked ? `
+          <div class="card">
+            <h3>🔒 Cấp độ này đang bị khóa</h3>
+            <p class="muted">Bạn cần được Quản trị viên hoặc Giáo viên phê duyệt mở khóa cấp độ này trước khi học và làm bài.</p>
+          </div>
+        ` : `
+          <div class="grid-2">
+            ${lessons.map((l, i) => `
+              <div class="card">
+                <h3>${l.title}</h3>
+                <p><strong>Ngữ pháp:</strong> ${l.grammar}</p>
+                <div class="box"><strong>Đoạn đọc:</strong><br/>${l.reading}</div>
+                <p><strong>Câu hỏi:</strong> ${l.q}</p>
+                ${l.options.map((op, oi) => `<button class="opt-btn" onclick="checkLesson(${i},${oi})">${op}</button>`).join("")}
+                <div id="l-fb-${i}"></div>
+              </div>
             `).join("")}
           </div>
-          <p class="muted" style="margin-top:10px">${(TRACKS.find(t => t.id === state.selectedTrack) || TRACKS[0]).desc}</p>
-        </div>
-
-        <div class="grid-2">
-          ${list.map((l, i) => `
-            <div class="card">
-              <div class="muted">${TRACKS.find(t => t.id === l.track)?.name || l.track}</div>
-              <h3>${l.title}</h3>
-              <p><strong>Ngữ pháp:</strong> ${l.grammar}</p>
-              <div class="box"><strong>Đoạn đọc hiểu:</strong><br/>${l.reading}</div>
-              <p><strong>Câu hỏi:</strong> ${l.q}</p>
-              ${l.options.map((op, oi) => `<button class="opt-btn" onclick="checkLessonItem(${i}, ${oi})">${op}</button>`).join("")}
-              <div id="lesson-out-${i}"></div>
-            </div>
-          `).join("")}
-        </div>
+        `}
       `;
     }
 
-    window.selectTrack = function(id) {
-      state.selectedTrack = id;
-      saveLocal();
-      drawTracks(document.getElementById("view-root"));
+    window.checkLesson = function(i, oi) {
+      const l = window._lessons[i];
+      const ok = oi === l.answer;
+      if (ok) state.xp += 10;
+      document.getElementById(`l-fb-${i}`).innerHTML = `<div class="feedback">${ok ? "✅ Đúng (+10 XP)! " : "❌ Chưa đúng. "}${l.explain}</div>`;
     };
 
-    window.checkLessonItem = function(i, oi) {
-      const item = window._activeLessons[i];
-      const ok = oi === item.answer;
-      recordSkill([item.track, "reading_grammar"], ok);
-      if (ok) addXP(15);
-      document.getElementById(`lesson-out-${i}`).innerHTML = `
-        <div class="feedback">${ok ? "✅ Chính xác (+15 XP)! " : "❌ Chưa đúng. "}${item.explain}</div>
-      `;
+    window.requestNextTrack = async function() {
+      const res = await fetch("/api/student/request-next-track", {
+        method: "POST",
+        headers: authHeaders()
+      });
+      const data = await res.json();
+      if (res.ok) {
+        currentUser = data.user;
+        renderApp();
+      } else {
+        alert(data.error);
+      }
     };
 
-    function drawSpeaking(root) {
-      const Rec = window.SpeechRecognition || window.webkitSpeechRecognition;
+    function drawExams(root) {
+      const visibleExams = state.exams.filter(ex => isTrackUnlocked(ex.track || "starter"));
       root.innerHTML = `
         <div class="card">
-          <h2>Luyện nghe, Luyện nói & Phát âm</h2>
-          <p class="muted">Nghe giọng đọc mẫu tiếng Anh, bấm nói theo câu để kiểm tra độ khớp từ vựng.</p>
-          ${SPEAKING_ITEMS.map((s, idx) => `
+          <h2>Kho bộ đề cơ bản (${visibleExams.length} bộ đề khả dụng theo cấp độ đã mở)</h2>
+          ${visibleExams.map((ex, i) => `
             <div class="box">
-              <div class="muted">${s.level}</div>
-              <p style="font-size:1.03rem"><strong>"${s.sample}"</strong></p>
-              <div class="row">
-                <button class="btn btn-ghost" onclick="ttsSpeak('${s.sample.replace(/'/g, "\\'")}')">🔊 Nghe mẫu</button>
-                <button class="btn" onclick="asrListen(${idx}, '${s.sample.replace(/'/g, "\\'")}')">🎙️ Bắt đầu nói</button>
+              <div class="row" style="justify-content:space-between">
+                <div>
+                  <strong>${ex.title}</strong> <span class="chip">${ex.type}</span>
+                  <div class="muted">${ex.questions.length} câu hỏi • Cấp độ: ${ex.track || "starter"}</div>
+                </div>
+                <button class="btn" onclick="openExam('${ex.id}')">Làm bài</button>
               </div>
-              <div id="asr-res-${idx}" class="muted" style="margin-top:8px"></div>
             </div>
           `).join("")}
-          ${!Rec ? `<p class="muted">Trình duyệt này chưa bật SpeechRecognition; hãy dùng Chrome/Edge để luyện nói trực tiếp.</p>` : ""}
         </div>
+        <div id="exam-runner"></div>
       `;
     }
 
-    window.ttsSpeak = function(text) {
+    window.openExam = function(id) {
+      const ex = state.exams.find(x => x.id === id);
+      if (!ex) return;
+      document.getElementById("exam-runner").innerHTML = `
+        <div class="card">
+          <h3>${ex.title}</h3>
+          ${ex.listeningScript ? `<div class="box"><button class="btn" onclick="speakText('${ex.listeningScript.replace(/'/g, "\\'")}')">🔊 Nghe nội dung</button> <span class="muted">${ex.listeningScript}</span></div>` : ""}
+          ${ex.passage ? `<div class="box"><strong>Đoạn đọc:</strong><br/>${ex.passage}</div>` : ""}
+          <form id="run-ex-form">
+            ${ex.questions.map((q, qi) => `
+              <div style="margin-bottom:12px">
+                <div><strong>Câu ${qi + 1}:</strong> ${q.q}</div>
+                ${q.options.map((op, oi) => `<label style="display:block"><input type="radio" name="q_${qi}" value="${oi}" style="width:auto" /> ${op}</label>`).join("")}
+              </div>
+            `).join("")}
+            <button type="submit" class="btn btn-green">Nộp bài</button>
+          </form>
+          <div id="run-ex-res"></div>
+        </div>
+      `;
+      document.getElementById("run-ex-form").onsubmit = async (e) => {
+        e.preventDefault();
+        let right = 0;
+        ex.questions.forEach((q, qi) => {
+          const picked = document.querySelector(`input[name="q_${qi}"]:checked`);
+          if (picked && Number(picked.value) === q.answer) right += 1;
+        });
+        const percent = Math.round((right / Math.max(ex.questions.length, 1)) * 100);
+        await fetch("/api/attempts", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            userId: currentUser.id,
+            fullName: currentUser.fullName,
+            assignedClass: currentUser.assignedClass,
+            track: ex.track,
+            examId: ex.id,
+            title: ex.title,
+            score: right,
+            total: ex.questions.length,
+            percent
+          })
+        });
+        document.getElementById("run-ex-res").innerHTML = `<div class="feedback"><strong>Kết quả: ${right}/${ex.questions.length} (${percent}%)</strong></div>`;
+      };
+    };
+
+    window.speakText = function(t) {
       if (!("speechSynthesis" in window)) return;
       speechSynthesis.cancel();
-      const u = new SpeechSynthesisUtterance(text);
+      const u = new SpeechSynthesisUtterance(t);
       u.lang = "en-US";
       speechSynthesis.speak(u);
     };
 
-    window.asrListen = function(idx, target) {
-      const Rec = window.SpeechRecognition || window.webkitSpeechRecognition;
-      const el = document.getElementById(`asr-res-${idx}`);
-      if (!Rec) {
-        el.textContent = "Trình duyệt chưa hỗ trợ nhận diện giọng nói.";
-        return;
-      }
-      const r = new Rec();
-      r.lang = "en-US";
-      el.textContent = "Đang nghe... hãy đọc rõ câu tiếng Anh.";
-      r.onresult = (ev) => {
-        const heard = ev.results[0][0].transcript;
-        const expWords = target.toLowerCase().replace(/[^a-z\s]/g, "").split(/\s+/).filter(Boolean);
-        const heardSet = new Set(heard.toLowerCase().replace(/[^a-z\s]/g, "").split(/\s+/));
-        const match = expWords.filter(w => heardSet.has(w)).length;
-        const pct = Math.round((match / Math.max(expWords.length, 1)) * 100);
-        addXP(pct >= 60 ? 20 : 5);
-        el.innerHTML = `Bạn đọc: <strong>"${heard}"</strong> • Độ khớp ước lượng: <strong>${pct}%</strong>`;
-      };
-      r.onerror = () => {
-        el.textContent = "Không thu được âm thanh hoặc chưa cấp quyền micro.";
-      };
-      r.start();
-    };
-
-    function drawGame(root) {
-      const vItem = VOCAB_GAME_ITEMS[vocabIdx % VOCAB_GAME_ITEMS.length];
-      const oItem = ORDER_GAME_ITEMS[orderIdx % ORDER_GAME_ITEMS.length];
-      const remainingWords = oItem.words.filter((_, idx) => !pickedWords.includes(idx));
-
-      root.innerHTML = `
-        <div class="card">
-          <h2>Trò chơi vận dụng kiến thức</h2>
-          <p class="muted">Điểm phiên hiện tại: <strong>${gameScore}</strong> • Luyện phản xạ từ vựng & cấu trúc câu.</p>
-        </div>
-
-        <div class="grid-2">
-          <div class="card">
-            <div class="muted">Game 1 • Phản xạ từ vựng & ngữ cảnh</div>
-            <h3>${vItem.q}</h3>
-            ${vItem.choices.map((c, i) => `<button class="opt-btn" onclick="ansVocab(${i})">${c}</button>`).join("")}
-            <div id="v-fb"></div>
-          </div>
-
-          <div class="card">
-            <div class="muted">Game 2 • Sắp xếp câu chuẩn</div>
-            <p>${oItem.hint}</p>
-            <div class="box" style="min-height:48px">
-              <strong>Câu của bạn:</strong> ${pickedWords.map(i => oItem.words[i]).join(" ") || "<span class='muted'>Bấm chọn từng từ bên dưới</span>"}
-            </div>
-            <div>
-              ${remainingWords.map((w) => {
-                const realIdx = oItem.words.indexOf(w);
-                return `<button class="word-chip" onclick="pickWord(${realIdx})">${w}</button>`;
-              }).join("")}
-            </div>
-            <div class="row" style="margin-top:10px">
-              <button class="btn" onclick="checkOrder()">Kiểm tra câu</button>
-              <button class="btn btn-ghost" onclick="resetOrder()">Làm lại</button>
-              <button class="btn btn-ghost" onclick="nextOrder()">Câu khác</button>
-            </div>
-            <div id="o-fb"></div>
-          </div>
-        </div>
-      `;
-    }
-
-    window.ansVocab = function(i) {
-      const vItem = VOCAB_GAME_ITEMS[vocabIdx % VOCAB_GAME_ITEMS.length];
-      const ok = i === vItem.ans;
-      if (ok) { gameScore += 10; addXP(10); }
-      recordSkill(["game_vocab"], ok);
-      document.getElementById("v-fb").innerHTML = `
-        <div class="feedback">${ok ? "✅ Chính xác (+10 điểm, +10 XP)!" : "❌ Chưa đúng!"}
-          <button class="btn" style="margin-left:8px" onclick="vocabIdx++; drawGame(document.getElementById('view-root'))">Câu tiếp</button>
-        </div>
-      `;
-    };
-
-    window.pickWord = function(idx) {
-      if (!pickedWords.includes(idx)) {
-        pickedWords.push(idx);
-        drawGame(document.getElementById("view-root"));
-      }
-    };
-
-    window.resetOrder = function() {
-      pickedWords = [];
-      drawGame(document.getElementById("view-root"));
-    };
-
-    window.nextOrder = function() {
-      orderIdx += 1;
-      pickedWords = [];
-      drawGame(document.getElementById("view-root"));
-    };
-
-    window.checkOrder = function() {
-      const oItem = ORDER_GAME_ITEMS[orderIdx % ORDER_GAME_ITEMS.length];
-      const built = pickedWords.map(i => oItem.words[i]).join(" ");
-      const ok = built === oItem.answer;
-      if (ok) { gameScore += 15; addXP(15); }
-      recordSkill(["game_sentence_order"], ok);
-      document.getElementById("o-fb").innerHTML = `
-        <div class="feedback">${ok ? "✅ Câu chuẩn xác (+15 điểm, +15 XP)!" : `❌ Câu chuẩn là: <strong>${oItem.answer}</strong>`}</div>
-      `;
-    };
-
-    function drawExams(root) {
-      root.innerHTML = `
-        <div class="card">
-          <h2>Kho đề thi TOEIC & IELTS thực chiến</h2>
-          <p class="muted">Đề thi được đồng bộ từ server để mọi người dùng đều nhận đề mới và phiên bản mới nhất.</p>
-          ${state.exams.map((ex, i) => `
-            <div class="box">
-              <div class="row" style="justify-content:space-between">
-                <div>
-                  <strong>${ex.title}</strong>
-                  <span class="chip">${ex.type}</span>
-                  <span class="chip">${ex.year || "2026"} • v${ex.version || 1}</span>
-                  ${ex.isNew ? `<span class="chip new">Mới cập nhật</span>` : ""}
-                  <div class="muted">${ex.questions.length} câu • Thời gian: ${Math.max(1, Math.round((ex.durationSec || 300) / 60))} phút</div>
-                </div>
-                <button class="btn" onclick="startExamSession(${i})">Bắt đầu làm đề</button>
-              </div>
-            </div>
-          `).join("")}
-        </div>
-        <div id="exam-session"></div>
-      `;
-    }
-
-    window.startExamSession = function(exIdx) {
-      const ex = state.exams[exIdx];
-      let left = ex.durationSec || 300;
-      const box = document.getElementById("exam-session");
-      box.innerHTML = `
-        <div class="card">
-          <div class="row" style="justify-content:space-between">
-            <h3>${ex.title}</h3>
-            <div class="timer" id="ex-cd">Thời gian còn lại: ${left}s</div>
-          </div>
-          ${ex.listeningScript ? `
-            <div class="box">
-              <strong>Phần Nghe:</strong>
-              <div class="row" style="margin-top:8px">
-                <button type="button" class="btn" onclick="ttsSpeak('${ex.listeningScript.replace(/'/g, "\\'")}')">🔊 Nghe audio</button>
-                <button type="button" class="btn btn-ghost" onclick="document.getElementById('tr-box').style.display='block'">Xem transcript</button>
-              </div>
-              <div id="tr-box" class="muted" style="display:none;margin-top:8px">${ex.listeningScript}</div>
-            </div>
-          ` : ""}
-          ${ex.passage ? `<div class="box"><strong>Đoạn đọc hiểu:</strong><br/>${ex.passage}</div>` : ""}
-          <form id="ex-form">
-            ${ex.questions.map((q, qi) => `
-              <div style="margin-bottom:14px">
-                <div><strong>Câu ${qi + 1}:</strong> ${q.q}</div>
-                ${q.options.map((op, oi) => `
-                  <label style="display:block;margin:4px 0;cursor:pointer">
-                    <input type="radio" name="q_${qi}" value="${oi}" style="width:auto;margin-right:6px" /> ${op}
-                  </label>
-                `).join("")}
-              </div>
-            `).join("")}
-            <button type="submit" class="btn btn-green">Nộp bài & Chấm điểm</button>
-          </form>
-          <div id="ex-res"></div>
-        </div>
-      `;
-
-      timerId = setInterval(() => {
-        left -= 1;
-        const t = document.getElementById("ex-cd");
-        if (t) t.textContent = `Thời gian còn lại: ${Math.max(left, 0)}s`;
-        if (left <= 0) {
-          clearInterval(timerId);
-          document.getElementById("ex-form").requestSubmit();
-        }
-      }, 1000);
-
-      document.getElementById("ex-form").onsubmit = async (e) => {
-        e.preventDefault();
-        clearInterval(timerId);
-        let right = 0;
-        const wrongTags = [];
-        const listHtml = ex.questions.map((q, qi) => {
-          const picked = document.querySelector(`input[name="q_${qi}"]:checked`);
-          const val = picked ? Number(picked.value) : -1;
-          const ok = val === q.answer;
-          if (ok) right += 1;
-          else wrongTags.push(...(q.tags || ["general"]));
-          recordSkill(q.tags, ok);
-          return `<li>Câu ${qi + 1}: ${ok ? "✅ Đúng" : `❌ Sai (Đáp án: ${q.options[q.answer]})`} — <span class="muted">${q.explain || ""}</span></li>`;
-        });
-        const percent = Math.round((right / Math.max(ex.questions.length, 1)) * 100);
-        addXP(right * 25);
-        const record = { examId: ex.id, title: ex.title, score: right, total: ex.questions.length, percent, wrongTags, time: new Date().toLocaleString("vi-VN") };
-        state.examHistory.push(record);
-        saveLocal();
-
-        try {
-          await fetch("/api/attempts", {
-            method: "POST",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify(record)
-          });
-        } catch {}
-
-        document.getElementById("ex-res").innerHTML = `
-          <div class="feedback">
-            <strong>Kết quả: ${right}/${ex.questions.length} (${percent}%)</strong> • +${right * 25} XP
-            <ul>${listHtml.join("")}</ul>
-          </div>
-        `;
-      };
-    };
-
     function drawUpdates(root) {
-      const sample = JSON.stringify({
-        id: "toeic-2026-02",
-        type: "TOEIC",
-        title: "Đề luyện TOEIC thực chiến #02 (2026)",
-        year: "2026",
-        isNew: true,
-        version: 1,
-        durationSec: 240,
-        listeningScript: "Please note that the client presentation begins at 2 PM in Meeting Room A.",
-        passage: "Reminder: All purchase requests above $1,500 require secondary sign-off before PO issuance.",
-        questions: [
-          {
-            id: "t2-1",
-            tags: ["toeic_listening", "detail"],
-            q: "[Nghe] Where will the client presentation take place?",
-            options: ["Meeting Room A", "Main lobby", "Cafeteria"],
-            answer: 0,
-            explain: "Thông báo nghe nêu địa điểm là Meeting Room A."
-          },
-          {
-            id: "t2-2",
-            tags: ["toeic_reading", "detail"],
-            q: "[Đọc hiểu] What is needed for purchase requests over $1,500?",
-            options: ["Secondary sign-off before PO issuance", "Immediate shipment", "No approval needed"],
-            answer: 0,
-            explain: "Yêu cầu phê duyệt lần hai (secondary sign-off) trước khi xuất PO."
-          }
-        ]
-      }, null, 2);
-
       root.innerHTML = `
         <div class="card">
-          <h2>Cập nhật đề thi & luyện đề mới lên Server</h2>
-          <p class="muted">Dán JSON đề thi mới để kiểm tra và xuất bản trực tiếp lên server (trùng <code>id</code> sẽ tự động tăng <code>version</code>).</p>
-          <textarea id="json-payload">${sample}</textarea>
-          <div class="row" style="margin-top:10px">
-            <button class="btn" onclick="publishToServer()">Kiểm tra & Xuất bản đề</button>
-          </div>
-          <div id="pub-status"></div>
+          <h2>Thêm / Cập nhật bộ đề mới</h2>
+          <textarea id="new-exam-json" placeholder='{"id":"toeic-basic-02","type":"TOEIC","track":"toeic","title":"Bộ đề TOEIC cơ bản #02","questions":[{"q":"1 + 1 = ?","options":["2","3"],"answer":0,"explain":"2"}]}'></textarea>
+          <button class="btn" onclick="publishNewExam()">Xuất bản bộ đề</button>
+          <div id="pub-res"></div>
         </div>
       `;
     }
 
-    window.publishToServer = async function() {
-      const status = document.getElementById("pub-status");
+    window.publishNewExam = async function() {
       try {
-        const obj = JSON.parse(document.getElementById("json-payload").value);
+        const obj = JSON.parse(document.getElementById("new-exam-json").value);
         const res = await fetch("/api/exams/publish", {
           method: "POST",
-          headers: { "Content-Type": "application/json" },
+          headers: authHeaders(),
           body: JSON.stringify(obj)
         });
         const data = await res.json();
-        if (!res.ok) throw new Error(data.error || "Không thể xuất bản đề.");
-        await fetchExamsFromServer();
-        status.innerHTML = `<div class="feedback">✅ Đã xuất bản <strong>${data.exam.title}</strong> (v${data.exam.version}) lên server.</div>`;
+        if (!res.ok) throw new Error(data.error);
+        await fetchExams();
+        document.getElementById("pub-res").innerHTML = `<div class="feedback">✅ Đã xuất bản: <strong>${data.exam.title}</strong></div>`;
       } catch (err) {
-        status.innerHTML = `<div class="feedback" style="border-color:var(--danger)">❌ Lỗi: ${err.message}</div>`;
+        document.getElementById("pub-res").innerHTML = `<div class="feedback" style="border-color:var(--danger)">❌ ${err.message}</div>`;
       }
     };
 
-    function drawProgress(root) {
-      const entries = Object.entries(state.skillStats);
+    async function drawAdmin(root) {
+      root.innerHTML = `<div class="card"><p class="muted">Đang tải hồ sơ học viên & bảng điểm...</p></div>`;
+      const [uRes, aRes] = await Promise.all([
+        fetch("/api/admin/users", { headers: authHeaders() }),
+        fetch("/api/attempts", { headers: authHeaders() })
+      ]);
+      const users = (await uRes.json()).users || [];
+      const attempts = (await aRes.json()).attempts || [];
+
       root.innerHTML = `
         <div class="card">
-          <h2>Tiến độ học tập & Phân tích điểm yếu</h2>
-          ${entries.length === 0 ? `<p class="muted">Chưa có dữ liệu làm bài. Hãy học bài, chơi game hoặc giải đề để xem thống kê.</p>` : `
+          <h2>Thông tin Học viên — Xếp lớp & Phê duyệt mở cấp độ</h2>
+          <div style="overflow-x:auto">
+            <table>
+              <thead>
+                <tr>
+                  <th>Hồ sơ học viên</th>
+                  <th>Trạng thái & Xin lên cấp</th>
+                  <th>Xếp lớp & Cấp độ</th>
+                  <th>Cấp độ đã mở khóa</th>
+                  <th>Thao tác</th>
+                </tr>
+              </thead>
+              <tbody>
+                ${users.map(u => `
+                  <tr>
+                    <td>
+                      <strong>${u.fullName}</strong> (<code>${u.username}</code>)<br/>
+                      <span class="muted">Liên hệ: ${u.emailOrPhone || "—"}</span><br/>
+                      <span class="muted">Ghi chú: ${u.levelNote || "—"}</span>
+                    </td>
+                    <td>
+                      <select id="st-${u.id}" style="margin:0">
+                        <option value="pending" ${u.status === "pending" ? "selected" : ""}>Chờ duyệt</option>
+                        <option value="approved" ${u.status === "approved" ? "selected" : ""}>Đã duyệt</option>
+                        <option value="rejected" ${u.status === "rejected" ? "selected" : ""}>Từ chối</option>
+                      </select>
+                      ${u.requestedTrack ? `<div style="margin-top:4px"><span class="chip warn">Xin mở: ${u.requestedTrack}</span></div>` : ""}
+                    </td>
+                    <td>
+                      <input id="cls-${u.id}" value="${u.assignedClass || ""}" placeholder="Tên lớp (VD: TOEIC-K1)" style="margin:0 0 4px 0" />
+                      <select id="trk-${u.id}" style="margin:0">
+                        ${TRACKS.map(t => `<option value="${t.id}" ${u.assignedTrack === t.id ? "selected" : ""}>${t.name}</option>`).join("")}
+                      </select>
+                    </td>
+                    <td>
+                      ${TRACKS.map(t => {
+                        const checked = (u.unlockedTracks || []).includes(t.id) ? "checked" : "";
+                        return `<label style="display:block;font-size:0.82rem"><input type="checkbox" class="ul-${u.id}" value="${t.id}" ${checked} style="width:auto" /> ${t.name}</label>`;
+                      }).join("")}
+                    </td>
+                    <td>
+                      <button class="btn btn-green" style="margin-bottom:4px;width:100%" onclick="saveStudent('${u.id}', false)">Lưu lớp & Cấp</button>
+                      <button class="btn btn-warn" style="width:100%" onclick="saveStudent('${u.id}', true)">Duyệt mở cấp kế tiếp</button>
+                    </td>
+                  </tr>
+                `).join("")}
+              </tbody>
+            </table>
+          </div>
+          <div id="adm-feedback"></div>
+        </div>
+
+        <div class="card">
+          <h3>Bảng điểm làm bài của học viên</h3>
+          ${attempts.length === 0 ? `<p class="muted">Chưa có kết quả làm bài.</p>` : `
             <ul>
-              ${entries.map(([k, v]) => {
-                const pct = Math.round((v.wrong / Math.max(v.total, 1)) * 100);
-                return `<li><strong>${k}</strong>: sai ${v.wrong}/${v.total} câu (${pct}% sai)</li>`;
-              }).join("")}
-            </ul>
-          `}
-          <h3>Lịch sử làm đề</h3>
-          ${state.examHistory.length === 0 ? `<p class="muted">Chưa có lịch sử thi.</p>` : `
-            <ul>
-              ${state.examHistory.slice().reverse().map(h => `<li>${h.time || ""} — <strong>${h.title}</strong>: ${h.percent}%</li>`).join("")}
+              ${attempts.slice().reverse().map(a => `<li><strong>${a.fullName}</strong> (${a.assignedClass || "Chưa xếp lớp"}) — ${a.title}: <strong>${a.score}/${a.total} (${a.percent}%)</strong></li>`).join("")}
             </ul>
           `}
         </div>
       `;
     }
 
-    document.querySelectorAll(".nav-btn").forEach(btn => {
-      btn.onclick = () => {
-        document.querySelectorAll(".nav-btn").forEach(b => b.classList.remove("active"));
-        btn.classList.add("active");
-        currentView = btn.dataset.view;
-        renderView();
+    window.saveStudent = async function(id, approveRequested) {
+      const checkedTracks = Array.from(document.querySelectorAll(`.ul-${id}:checked`)).map(el => el.value);
+      const payload = {
+        status: document.getElementById(`st-${id}`).value,
+        assignedClass: document.getElementById(`cls-${id}`).value,
+        assignedTrack: document.getElementById(`trk-${id}`).value,
+        unlockedTracks: checkedTracks,
+        approveRequested
       };
-    });
+      const res = await fetch(`/api/admin/users/${id}/approve`, {
+        method: "POST",
+        headers: authHeaders(),
+        body: JSON.stringify(payload)
+      });
+      const data = await res.json();
+      document.getElementById("adm-feedback").innerHTML = res.ok
+        ? `<div class="feedback">✅ Đã cập nhật hồ sơ & cấp độ cho <strong>${data.user.fullName}</strong>.</div>`
+        : `<div class="feedback" style="border-color:var(--danger)">❌ ${data.error}</div>`;
+      if (res.ok) drawAdmin(document.getElementById("view-body"));
+    };
 
-    loadLocal();
-    renderView();
-    fetchExamsFromServer();
+    checkSession();
   </script>
 </body>
 </html>
