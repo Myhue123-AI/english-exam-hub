@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>English & Exam Hub — Đào Tạo, Khóa Lộ Trình & Kho Đề Cơ Bản</title>
+  <title>English & Exam Hub — Đào Tạo, Khóa Lộ Trình & Theo Dõi Tiến Độ</title>
   <style>
     :root {
       --bg: #f4f7fb;
@@ -50,7 +50,7 @@
     }
     .shell {
       display: grid;
-      grid-template-columns: 255px 1fr;
+      grid-template-columns: 260px 1fr;
       min-height: calc(100vh - 58px);
     }
     @media (max-width: 860px) {
@@ -89,7 +89,7 @@
       border-color: #7dd3fc;
       font-weight: 700;
     }
-    .content { padding: 20px; max-width: 1160px; width: 100%; margin: 0 auto; }
+    .content { padding: 20px; max-width: 1180px; width: 100%; margin: 0 auto; }
     .auth-wrap { max-width: 480px; margin: 34px auto; padding: 0 16px; }
     .card {
       background: var(--surface);
@@ -204,6 +204,19 @@
       text-align: center;
     }
     .loading-box svg { width: 92px; height: 92px; margin: 0 auto 10px; display: block; }
+    .progress-bar-wrap {
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      height: 10px;
+      overflow: hidden;
+      margin-top: 6px;
+    }
+    .progress-bar-fill {
+      background: var(--primary);
+      height: 100%;
+      transition: width 0.25s ease;
+    }
   </style>
 </head>
 <body>
@@ -235,6 +248,7 @@
 
     const LESSONS = [
       { track: "starter", title: "Nhập môn: Đại từ & To-be", grammar: "I am / He-She-It is / We-You-They are.", reading: "Hi, I am Lan. My team is friendly and helpful.", q: "Who is friendly?", options: ["Lan's team", "The driver", "The manager"], answer: 0, explain: "Câu thứ hai ghi: 'My team is friendly'." },
+      { track: "starter", title: "Nhập môn: Giới từ vị trí cơ bản", grammar: "Dùng in / on / at đúng ngữ cảnh vị trí.", reading: "The book is on the table and the pens are in the box.", q: "Where is the book?", options: ["On the table", "In the box", "Under the chair"], answer: 0, explain: "Câu đọc nêu rõ: 'The book is on the table'." },
       { track: "basic_comm", title: "Giao tiếp cơ bản: Hẹn giờ & Địa điểm", grammar: "Dùng 'at + giờ' và 'Let's meet at...'.", reading: "Let's meet at the coffee shop near the station at 5:30 PM.", q: "Where is the coffee shop?", options: ["Near the station", "In the park", "At the airport"], answer: 0, explain: "Bài đọc ghi 'near the station'." },
       { track: "work_comm", title: "Công sở: Cập nhật tiến độ", grammar: "Phân biệt 'on schedule' và 'delayed'.", reading: "Please update the weekly status sheet before 4 PM today.", q: "What is the deadline?", options: ["Before 4 PM today", "Next Monday", "Tomorrow noon"], answer: 0, explain: "Hạn cập nhật là 'before 4 PM today'." },
       { track: "toeic", title: "TOEIC cơ bản: Giới từ chỉ hạn chót", grammar: "'By + deadline' dùng cho mốc hoàn thành.", reading: "All travel claims must be submitted by Friday at 4 PM.", q: "When must claims be submitted?", options: ["By Friday at 4 PM", "By Tuesday morning", "Next month"], answer: 0, explain: "Mốc hạn chót là 'by Friday at 4 PM'." },
@@ -246,7 +260,13 @@
     let authMode = "login";
     let currentView = "tracks";
     let selectedTrack = "starter";
-    let state = { xp: 0, exams: [] };
+    let classFilter = "";
+    let state = {
+      xp: 0,
+      exams: [],
+      myLessons: [],
+      myAttempts: []
+    };
 
     function setLoading(show, text = "Đang xử lý...") {
       const el = document.getElementById("auth-loading");
@@ -265,9 +285,13 @@
       return Array.isArray(currentUser.unlockedTracks) && currentUser.unlockedTracks.includes(trackId);
     }
 
+    function trackName(trackId) {
+      return TRACKS.find(t => t.id === trackId)?.name || trackId;
+    }
+
     async function checkSession() {
       if (!authToken) { renderApp(); return; }
-      setLoading(true, "Đang đồng bộ hồ sơ & lộ trình...");
+      setLoading(true, "Đang đồng bộ hồ sơ & tiến độ học...");
       try {
         const res = await fetch("/api/auth/me", { headers: authHeaders() });
         if (!res.ok) throw new Error();
@@ -277,7 +301,7 @@
         selectedTrack = unlocked.includes(currentUser.assignedTrack)
           ? currentUser.assignedTrack
           : (unlocked[0] || "starter");
-        await fetchExams();
+        await Promise.all([fetchExams(), fetchMyProgress()]);
       } catch {
         authToken = "";
         currentUser = null;
@@ -293,6 +317,19 @@
         const res = await fetch("/api/exams");
         const data = await res.json();
         state.exams = data.exams || [];
+      } catch {}
+    }
+
+    async function fetchMyProgress() {
+      if (!authToken) return;
+      try {
+        const res = await fetch("/api/progress/me", { headers: authHeaders() });
+        if (!res.ok) return;
+        const data = await res.json();
+        state.myLessons = data.lessonProgress || [];
+        state.myAttempts = data.attempts || [];
+        const earnedXp = state.myLessons.reduce((sum, item) => sum + (Number(item.xpEarned) || 0), 0);
+        state.xp = earnedXp;
       } catch {}
     }
 
@@ -317,7 +354,7 @@
               </svg>
               <div>
                 <div style="font-weight:700;color:var(--primary-dark)">English & Exam Hub</div>
-                <div class="muted">Xếp lớp & mở khóa lộ trình theo phê duyệt • Kho đề cơ bản TOEIC / IELTS</div>
+                <div class="muted">Xếp lớp & mở khóa lộ trình theo phê duyệt • Theo dõi tiến độ học tập</div>
               </div>
             </div>
 
@@ -329,12 +366,11 @@
             ${authMode === "login" ? `
               <form id="login-form">
                 <label>Tên đăng nhập</label>
-                <input id="l-user" required placeholder="Tên đăng nhập" />
+                <input id="l-user" required placeholder="Nhập tên đăng nhập" />
                 <label>Mật khẩu</label>
-                <input id="l-pass" type="password" required placeholder="Mật khẩu" />
+                <input id="l-pass" type="password" required placeholder="Nhập mật khẩu" />
                 <button type="submit" class="btn" style="width:100%">Đăng nhập</button>
               </form>
-              <p class="muted" style="margin-top:10px">Quản trị mặc định: <code>admin</code> / <code>Admin@2026</code></p>
             ` : `
               <form id="reg-form">
                 <label>Họ và tên học viên / giáo viên</label>
@@ -386,7 +422,7 @@
             selectedTrack = unlocked.includes(currentUser.assignedTrack)
               ? currentUser.assignedTrack
               : (unlocked[0] || "starter");
-            await fetchExams();
+            await Promise.all([fetchExams(), fetchMyProgress()]);
             renderApp();
           } catch (err) {
             renderApp();
@@ -471,8 +507,9 @@
           <aside class="sidebar">
             <button class="nav-btn ${currentView === "tracks" ? "active" : ""}" onclick="currentView='tracks';renderApp()">1. Lộ trình & Bài học</button>
             <button class="nav-btn ${currentView === "exams" ? "active" : ""}" onclick="currentView='exams';renderApp()">2. Bộ đề cơ bản (${state.exams.length})</button>
-            ${isStaff ? `<button class="nav-btn ${currentView === "updates" ? "active" : ""}" onclick="currentView='updates';renderApp()">3. Thêm bộ đề mới</button>` : ""}
-            ${isStaff ? `<button class="nav-btn ${currentView === "admin" ? "active" : ""}" onclick="currentView='admin';renderApp()">4. Học viên, Xếp lớp & Duyệt cấp</button>` : ""}
+            <button class="nav-btn ${currentView === "my_progress" ? "active" : ""}" onclick="currentView='my_progress';fetchMyProgress().then(()=>renderApp())">3. Tiến độ của tôi</button>
+            ${isStaff ? `<button class="nav-btn ${currentView === "updates" ? "active" : ""}" onclick="currentView='updates';renderApp()">4. Thêm bộ đề mới</button>` : ""}
+            ${isStaff ? `<button class="nav-btn ${currentView === "admin" ? "active" : ""}" onclick="currentView='admin';renderApp()">5. Học viên, Xếp lớp & Tiến độ</button>` : ""}
           </aside>
           <main class="content" id="view-body"></main>
         </div>
@@ -481,6 +518,7 @@
       const body = document.getElementById("view-body");
       if (currentView === "tracks") drawTracks(body);
       else if (currentView === "exams") drawExams(body);
+      else if (currentView === "my_progress") drawMyProgress(body);
       else if (currentView === "updates") drawUpdates(body);
       else if (currentView === "admin") drawAdmin(body);
     }
@@ -505,7 +543,7 @@
             <div class="box">
               <strong>Trạng thái lộ trình của bạn:</strong>
               ${currentUser.requestedTrack
-                ? `<span class="chip warn">Đang chờ duyệt mở cấp: ${currentUser.requestedTrack}</span>`
+                ? `<span class="chip warn">Đang chờ duyệt mở cấp: ${trackName(currentUser.requestedTrack)}</span>`
                 : `<button class="btn btn-warn" style="margin-left:8px" onclick="requestNextTrack()">Xin phê duyệt mở cấp độ tiếp theo</button>`}
             </div>
           ` : ""}
@@ -518,26 +556,43 @@
           </div>
         ` : `
           <div class="grid-2">
-            ${lessons.map((l, i) => `
-              <div class="card">
-                <h3>${l.title}</h3>
-                <p><strong>Ngữ pháp:</strong> ${l.grammar}</p>
-                <div class="box"><strong>Đoạn đọc:</strong><br/>${l.reading}</div>
-                <p><strong>Câu hỏi:</strong> ${l.q}</p>
-                ${l.options.map((op, oi) => `<button class="opt-btn" onclick="checkLesson(${i},${oi})">${op}</button>`).join("")}
-                <div id="l-fb-${i}"></div>
-              </div>
-            `).join("")}
+            ${lessons.map((l, i) => {
+              const done = state.myLessons.some(item => item.lessonTitle === l.title && item.isCorrect);
+              return `
+                <div class="card">
+                  <h3>${l.title} ${done ? '<span class="chip ok">Đã hoàn thành</span>' : ""}</h3>
+                  <p><strong>Ngữ pháp:</strong> ${l.grammar}</p>
+                  <div class="box"><strong>Đoạn đọc:</strong><br/>${l.reading}</div>
+                  <p><strong>Câu hỏi:</strong> ${l.q}</p>
+                  ${l.options.map((op, oi) => `<button class="opt-btn" onclick="checkLesson(${i},${oi})">${op}</button>`).join("")}
+                  <div id="l-fb-${i}"></div>
+                </div>
+              `;
+            }).join("")}
           </div>
         `}
       `;
     }
 
-    window.checkLesson = function(i, oi) {
+    window.checkLesson = async function(i, oi) {
       const l = window._lessons[i];
       const ok = oi === l.answer;
-      if (ok) state.xp += 10;
-      document.getElementById(`l-fb-${i}`).innerHTML = `<div class="feedback">${ok ? "✅ Đúng (+10 XP)! " : "❌ Chưa đúng. "}${l.explain}</div>`;
+      const xpEarned = ok ? 10 : 0;
+      document.getElementById(`l-fb-${i}`).innerHTML = `<div class="feedback">${ok ? "✅ Đúng (+10 XP)! Đang lưu tiến độ... " : "❌ Chưa đúng. "}${l.explain}</div>`;
+      try {
+        await fetch("/api/lesson-progress", {
+          method: "POST",
+          headers: authHeaders(),
+          body: JSON.stringify({
+            track: l.track,
+            lessonTitle: l.title,
+            isCorrect: ok,
+            xpEarned
+          })
+        });
+        await fetchMyProgress();
+        document.getElementById(`l-fb-${i}`).innerHTML = `<div class="feedback">${ok ? "✅ Đúng (+10 XP) — Đã lưu vào tiến độ cá nhân! " : "❌ Chưa đúng — Đã ghi nhận lượt luyện tập. "}${l.explain}</div>`;
+      } catch {}
     };
 
     window.requestNextTrack = async function() {
@@ -554,17 +609,79 @@
       }
     };
 
+    function drawMyProgress(root) {
+      const correctTitles = new Set(
+        state.myLessons.filter(item => item.isCorrect).map(item => item.lessonTitle)
+      );
+
+      root.innerHTML = `
+        <div class="card">
+          <h2>Tiến độ học tập cá nhân — ${currentUser.fullName}</h2>
+          <p class="muted">Lớp hiện tại: <strong>${currentUser.assignedClass || "Chưa xếp lớp"}</strong> • Tổng XP tích lũy: <strong>${state.xp}</strong></p>
+
+          <div class="grid-2">
+            ${TRACKS.map(t => {
+              const totalInTrack = LESSONS.filter(l => l.track === t.id).length;
+              const doneInTrack = LESSONS.filter(l => l.track === t.id && correctTitles.has(l.title)).length;
+              const pct = totalInTrack ? Math.round((doneInTrack / totalInTrack) * 100) : 0;
+              const unlocked = isTrackUnlocked(t.id);
+              return `
+                <div class="box">
+                  <div class="row" style="justify-content:space-between">
+                    <strong>${t.name}</strong>
+                    <span class="chip ${unlocked ? "ok" : "lock"}">${unlocked ? "Đã mở" : "Khóa"}</span>
+                  </div>
+                  <div class="muted">Bài học hoàn thành: <strong>${doneInTrack}/${totalInTrack}</strong> (${pct}%)</div>
+                  <div class="progress-bar-wrap">
+                    <div class="progress-bar-fill" style="width:${pct}%"></div>
+                  </div>
+                </div>
+              `;
+            }).join("")}
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="card">
+            <h3>Lịch sử bài học đã làm (${state.myLessons.length} lượt)</h3>
+            ${state.myLessons.length === 0
+              ? `<p class="muted">Bạn chưa làm bài học nào trong mục Lộ trình.</p>`
+              : `<ul>${state.myLessons.slice().reverse().map(lp => `
+                  <li>
+                    <strong>${lp.lessonTitle}</strong> <span class="chip">${trackName(lp.track)}</span>
+                    <div class="muted">${lp.isCorrect ? "✅ Hoàn thành đúng" : "❌ Cần ôn lại"} • +${lp.xpEarned || 0} XP • ${new Date(lp.completedAt).toLocaleString("vi-VN")}</div>
+                  </li>
+                `).join("")}</ul>`
+            }
+          </div>
+
+          <div class="card">
+            <h3>Lịch sử làm đề thi (${state.myAttempts.length} bài nộp)</h3>
+            ${state.myAttempts.length === 0
+              ? `<p class="muted">Bạn chưa nộp bài kiểm tra nào trong Bộ đề cơ bản.</p>`
+              : `<ul>${state.myAttempts.slice().reverse().map(att => `
+                  <li>
+                    <strong>${att.title}</strong>: <strong>${att.score}/${att.total} (${att.percent}%)</strong>
+                    <div class="muted">${att.createdAt ? new Date(att.createdAt).toLocaleString("vi-VN") : ""}</div>
+                  </li>
+                `).join("")}</ul>`
+            }
+          </div>
+        </div>
+      `;
+    }
+
     function drawExams(root) {
       const visibleExams = state.exams.filter(ex => isTrackUnlocked(ex.track || "starter"));
       root.innerHTML = `
         <div class="card">
           <h2>Kho bộ đề cơ bản (${visibleExams.length} bộ đề khả dụng theo cấp độ đã mở)</h2>
-          ${visibleExams.map((ex, i) => `
+          ${visibleExams.map(ex => `
             <div class="box">
               <div class="row" style="justify-content:space-between">
                 <div>
                   <strong>${ex.title}</strong> <span class="chip">${ex.type}</span>
-                  <div class="muted">${ex.questions.length} câu hỏi • Cấp độ: ${ex.track || "starter"}</div>
+                  <div class="muted">${ex.questions.length} câu hỏi • Cấp độ: ${trackName(ex.track || "starter")}</div>
                 </div>
                 <button class="btn" onclick="openExam('${ex.id}')">Làm bài</button>
               </div>
@@ -618,6 +735,7 @@
             percent
           })
         });
+        await fetchMyProgress();
         document.getElementById("run-ex-res").innerHTML = `<div class="feedback"><strong>Kết quả: ${right}/${ex.questions.length} (${percent}%)</strong></div>`;
       };
     };
@@ -659,22 +777,39 @@
     };
 
     async function drawAdmin(root) {
-      root.innerHTML = `<div class="card"><p class="muted">Đang tải hồ sơ học viên & bảng điểm...</p></div>`;
+      root.innerHTML = `<div class="card"><p class="muted">Đang tải hồ sơ học viên, tiến độ bài học & bảng điểm...</p></div>`;
       const [uRes, aRes] = await Promise.all([
         fetch("/api/admin/users", { headers: authHeaders() }),
         fetch("/api/attempts", { headers: authHeaders() })
       ]);
       const users = (await uRes.json()).users || [];
-      const attempts = (await aRes.json()).attempts || [];
+      const resJson = await aRes.json();
+      const attempts = resJson.attempts || [];
+      const lessonProgress = resJson.lessonProgress || [];
+
+      const classes = Array.from(new Set(users.map(u => u.assignedClass).filter(Boolean)));
+      const filteredUsers = classFilter ? users.filter(u => u.assignedClass === classFilter) : users;
+      const filteredAttempts = classFilter ? attempts.filter(a => a.assignedClass === classFilter) : attempts;
 
       root.innerHTML = `
         <div class="card">
-          <h2>Thông tin Học viên — Xếp lớp & Phê duyệt mở cấp độ</h2>
+          <div class="row" style="justify-content:space-between;margin-bottom:10px">
+            <h2 style="margin:0">Quản lý Học viên, Xếp lớp & Theo dõi Tiến độ</h2>
+            <div class="row" style="margin:0">
+              <label style="margin:0">Lọc theo lớp:</label>
+              <select style="width:auto;margin:0" onchange="classFilter=this.value;drawAdmin(document.getElementById('view-body'))">
+                <option value="">Tất cả lớp (${users.length} tài khoản)</option>
+                ${classes.map(c => `<option value="${c}" ${classFilter === c ? "selected" : ""}>${c}</option>`).join("")}
+              </select>
+            </div>
+          </div>
+
           <div style="overflow-x:auto">
             <table>
               <thead>
                 <tr>
                   <th>Hồ sơ học viên</th>
+                  <th>Tiến độ bài học</th>
                   <th>Trạng thái & Xin lên cấp</th>
                   <th>Xếp lớp & Cấp độ</th>
                   <th>Cấp độ đã mở khóa</th>
@@ -682,39 +817,53 @@
                 </tr>
               </thead>
               <tbody>
-                ${users.map(u => `
-                  <tr>
-                    <td>
-                      <strong>${u.fullName}</strong> (<code>${u.username}</code>)<br/>
-                      <span class="muted">Liên hệ: ${u.emailOrPhone || "—"}</span><br/>
-                      <span class="muted">Ghi chú: ${u.levelNote || "—"}</span>
-                    </td>
-                    <td>
-                      <select id="st-${u.id}" style="margin:0">
-                        <option value="pending" ${u.status === "pending" ? "selected" : ""}>Chờ duyệt</option>
-                        <option value="approved" ${u.status === "approved" ? "selected" : ""}>Đã duyệt</option>
-                        <option value="rejected" ${u.status === "rejected" ? "selected" : ""}>Từ chối</option>
-                      </select>
-                      ${u.requestedTrack ? `<div style="margin-top:4px"><span class="chip warn">Xin mở: ${u.requestedTrack}</span></div>` : ""}
-                    </td>
-                    <td>
-                      <input id="cls-${u.id}" value="${u.assignedClass || ""}" placeholder="Tên lớp (VD: TOEIC-K1)" style="margin:0 0 4px 0" />
-                      <select id="trk-${u.id}" style="margin:0">
-                        ${TRACKS.map(t => `<option value="${t.id}" ${u.assignedTrack === t.id ? "selected" : ""}>${t.name}</option>`).join("")}
-                      </select>
-                    </td>
-                    <td>
-                      ${TRACKS.map(t => {
-                        const checked = (u.unlockedTracks || []).includes(t.id) ? "checked" : "";
-                        return `<label style="display:block;font-size:0.82rem"><input type="checkbox" class="ul-${u.id}" value="${t.id}" ${checked} style="width:auto" /> ${t.name}</label>`;
-                      }).join("")}
-                    </td>
-                    <td>
-                      <button class="btn btn-green" style="margin-bottom:4px;width:100%" onclick="saveStudent('${u.id}', false)">Lưu lớp & Cấp</button>
-                      <button class="btn btn-warn" style="width:100%" onclick="saveStudent('${u.id}', true)">Duyệt mở cấp kế tiếp</button>
-                    </td>
-                  </tr>
-                `).join("")}
+                ${filteredUsers.map(u => {
+                  const doneSet = new Set(
+                    lessonProgress.filter(lp => lp.userId === u.id && lp.isCorrect).map(lp => lp.lessonTitle)
+                  );
+                  const totalLessons = LESSONS.length;
+                  return `
+                    <tr>
+                      <td>
+                        <strong>${u.fullName}</strong> (<code>${u.username}</code>)<br/>
+                        <span class="muted">Liên hệ: ${u.emailOrPhone || "—"}</span><br/>
+                        <span class="muted">Ghi chú: ${u.levelNote || "—"}</span>
+                      </td>
+                      <td>
+                        <div><strong>${doneSet.size}/${totalLessons}</strong> bài học hoàn thành</div>
+                        ${TRACKS.map(t => {
+                          const tTotal = LESSONS.filter(l => l.track === t.id).length;
+                          const tDone = LESSONS.filter(l => l.track === t.id && doneSet.has(l.title)).length;
+                          return `<div class="muted" style="font-size:0.78rem">${t.name}: ${tDone}/${tTotal}</div>`;
+                        }).join("")}
+                      </td>
+                      <td>
+                        <select id="st-${u.id}" style="margin:0">
+                          <option value="pending" ${u.status === "pending" ? "selected" : ""}>Chờ duyệt</option>
+                          <option value="approved" ${u.status === "approved" ? "selected" : ""}>Đã duyệt</option>
+                          <option value="rejected" ${u.status === "rejected" ? "selected" : ""}>Từ chối</option>
+                        </select>
+                        ${u.requestedTrack ? `<div style="margin-top:4px"><span class="chip warn">Xin mở: ${trackName(u.requestedTrack)}</span></div>` : ""}
+                      </td>
+                      <td>
+                        <input id="cls-${u.id}" value="${u.assignedClass || ""}" placeholder="Tên lớp (VD: TOEIC-K1)" style="margin:0 0 4px 0" />
+                        <select id="trk-${u.id}" style="margin:0">
+                          ${TRACKS.map(t => `<option value="${t.id}" ${u.assignedTrack === t.id ? "selected" : ""}>${t.name}</option>`).join("")}
+                        </select>
+                      </td>
+                      <td>
+                        ${TRACKS.map(t => {
+                          const checked = (u.unlockedTracks || []).includes(t.id) ? "checked" : "";
+                          return `<label style="display:block;font-size:0.82rem"><input type="checkbox" class="ul-${u.id}" value="${t.id}" ${checked} style="width:auto" /> ${t.name}</label>`;
+                        }).join("")}
+                      </td>
+                      <td>
+                        <button class="btn btn-green" style="margin-bottom:4px;width:100%" onclick="saveStudent('${u.id}', false)">Lưu lớp & Cấp</button>
+                        <button class="btn btn-warn" style="width:100%" onclick="saveStudent('${u.id}', true)">Duyệt mở cấp kế tiếp</button>
+                      </td>
+                    </tr>
+                  `;
+                }).join("")}
               </tbody>
             </table>
           </div>
@@ -722,10 +871,10 @@
         </div>
 
         <div class="card">
-          <h3>Bảng điểm làm bài của học viên</h3>
-          ${attempts.length === 0 ? `<p class="muted">Chưa có kết quả làm bài.</p>` : `
+          <h3>Bảng điểm làm bài của học viên ${classFilter ? `(Lớp: ${classFilter})` : ""}</h3>
+          ${filteredAttempts.length === 0 ? `<p class="muted">Chưa có kết quả làm bài.</p>` : `
             <ul>
-              ${attempts.slice().reverse().map(a => `<li><strong>${a.fullName}</strong> (${a.assignedClass || "Chưa xếp lớp"}) — ${a.title}: <strong>${a.score}/${a.total} (${a.percent}%)</strong></li>`).join("")}
+              ${filteredAttempts.slice().reverse().map(a => `<li><strong>${a.fullName}</strong> (${a.assignedClass || "Chưa xếp lớp"}) — ${a.title}: <strong>${a.score}/${a.total} (${a.percent}%)</strong></li>`).join("")}
             </ul>
           `}
         </div>
